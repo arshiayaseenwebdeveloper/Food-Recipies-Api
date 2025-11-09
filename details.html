@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>details</title>
+    <style>
+
+#des{
+    width: 400px;
+}
+
+#addToCart:hover{
+    background-color: yellow;
+    color: black;
+    text-decoration: bold;
+    padding: 20px;
+    width: 200px;
+    border-radius: 20px;
+}
+#image{
+    width: 400px;
+}
+    </style>
+</head>
+<body>
+    <h1>Details Page</h1>
+    <div id="show"></div>
+<script>
+
+const parse = new URLSearchParams(window.location.search)
+const id = parse.get('id')
+
+async function details() {
+    const res = await fetch(`https://dummyjson.com/recipes/${id}`)
+    const data =await res.json()
+
+document.getElementById('show').innerHTML = `
+<div>
+    <img src="${data.image}" alt="" id="image">
+    <h4><b>Name:</b> ${data.name}</h4>
+    <p id="des"><b>Ingredients:</b> ${data.ingredients}</p>
+    <p id="des"><b>Instructions:</b> ${data.instructions}</p>
+    <p><b>Preparation Time Minutes: </b>${data.prepTimeMinutes}</p>
+    <p><b>cooking Time Minutes:</b> ${data.cookTimeMinutes}</p>
+    <p><b>Servings:</b> ${data.servings}</p>
+    <p><b>Difficulty:</b> ${data.difficulty}</p>
+    <p><b>Cuisine:</b> ${data.cuisine}</p>
+    <p><b>Calories Per Serving:</b> ${data.caloriesPerServing}</p>
+    <p><b>tags:</b> ${data.tags}</p>
+    <button id="addToCart">Understand</button>
+    <br>
+    <br>
+    <br>
+</div>
+`
+document.getElementById('addToCart').addEventListener('click', () => addToCart(data));
+
+
+
+
+
+}
+
+ function addToCart(product) {
+      const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+      cart.push(product);
+      localStorage.setItem('cart', JSON.stringify(cart));
+      alert('Thanks For your understanding');
+}
+    
+
+
+
+details()
+</script>
+
+
+</body>
+</html>
